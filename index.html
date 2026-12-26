@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Mate 🌱</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5eb;color:#405442;font-family:'Trebuchet MS',Arial,sans-serif}
+header{background:#708d70;color:white;padding:23px;border-radius:0 0 25px 25px}
+.logo{font-size:26px;font-weight:bold;letter-spacing:2px}
+header p{color:#edf3e8;margin-bottom:0}
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:#fffdf5;position:sticky;top:0;z-index:10}
+nav button{border:0;background:#eaf0e3;color:#526b50;padding:11px 14px;border-radius:18px;white-space:nowrap}
+nav button.active{background:#708d70;color:white}
+main{max-width:680px;margin:auto;padding:17px 15px 80px}
+section{display:none}
+section.active{display:block}
+h1{font-size:30px;line-height:1.2}
+h2{font-size:21px}
+p{color:#788475;line-height:1.5}
+.card{background:#fffef8;border:1px solid #e6eadf;border-radius:21px;padding:19px;margin:14px 0;box-shadow:0 4px 14px #657b6010}
+.hero{background:linear-gradient(135deg,#e3eedc,#f9e9df);padding:25px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#81977b;font-weight:bold}
+button{cursor:pointer;font-family:inherit}
+.primary{background:#708d70;color:white;border:0;padding:13px 18px;border-radius:13px;font-weight:bold}
+.secondary{background:#eaf0e3;color:#526b50;border:0;padding:11px 14px;border-radius:12px}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #dfe6d8;border-radius:12px;background:#fffefb;font:inherit;color:#405442}
+textarea{min-height:100px}
+label{font-size:13px;font-weight:bold}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.stat{font-size:30px;font-weight:bold;color:#708d70}
+.item{padding:13px 0;border-bottom:1px dashed #dce5d5}
+.item:last-child{border:0}
+.progress{height:9px;background:#e8eee3;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:#91aa82;border-radius:20px;width:0}
+.small{font-size:12px;color:#929c89}
+.puppy{text-align:right;font-size:43px}
+.empty{text-align:center;padding:18px;color:#8b9885}
+footer{text-align:center;padding:25px;color:#899782;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">STUDY MATE 🌱</div>
+ <p>Your studies. Your plan. Your progress. 🐾</p>
+</header>
+<nav>
+ <button class="active" onclick="page('home',this)">Home</button>
+ <button onclick="page('planner',this)">Planner</button>
+ <button onclick="page('exams',this)">Exams</button>
+ <button onclick="page('syllabus',this)">Syllabus</button>
+ <button onclick="page('notes',this)">Notes</button>
+ <button onclick="page('focus',this)">Focus</button>
+</nav>
+<main>
+<section id="home" class="active">
+ <div class="hero card">
+  <div class="eyebrow">YOUR LITTLE STUDY CORNER 🌿</div>
+  <h1>Grow your knowledge, one day at a time.</h1>
+  <p>A little progress every day adds up to big results.</p>
+  <div class="puppy">🐶 📚 🌱</div>
+  <button class="primary" onclick="page('planner')">Plan my day →</button>
+ </div>
+ <div class="card">
+  <div class="eyebrow">YOUR STUDY OVERVIEW</div>
+  <div class="row">
+   <div><div class="stat" id="taskCount">0</div><p>Tasks</p></div>
+   <div><div class="stat" id="doneCount">0</div><p>Completed</p></div>
+   <div><div class="stat" id="topicCount">0</div><p>Topics done</p></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>🌼 Today's progress</h2>
+  <div class="progress"><div id="homeProgress"></div></div>
+  <p id="progressText">Let's start with one small task!</p>
+ </div>
+ <div class="card"><h2>🐾 A little reminder</h2><p>You don't have to study perfectly. Just keep making progress.</p></div>
+</section>
+
+<section id="planner">
+ <div class="eyebrow">DAILY PLANNER 🌱</div>
+ <h1>Plan your day.</h1>
+ <div class="card">
+  <label>Task name</label>
+  <input id="taskInput" placeholder="Example: Revise Mathematics">
+  <label>Subject</label>
+  <input id="taskSubject" placeholder="Example: Mathematics">
+  <label>Date</label>
+  <input id="taskDate" type="date">
+  <button class="primary" onclick="addTask()">+ Add study task</button>
+ </div>
+ <div class="card"><h2>📚 My study tasks</h2><div id="taskList"></div></div>
+</section>
+
+<section id="exams">
+ <div class="eyebrow">EXAM COUNTDOWN 🌸</div>
+ <h1>Stay exam-ready.</h1>
+ <div class="card">
+  <label>Exam name</label>
+  <input id="examName" placeholder="Example: Mathematics">
+  <label>Exam date</label>
+  <input id="examDate" type="date">
+  <button class="primary" onclick="addExam()">+ Add exam</button>
+ </div>
+ <div id="examList"></div>
+</section>
+
+<section id="syllabus">
+ <div class="eyebrow">SYLLABUS TRACKER 🌿</div>
+ <h1>Watch yourself grow.</h1>
+ <div class="card">
+  <label>Subject</label>
+  <input id="subjectInput" placeholder="Example: Science">
+  <label>Topic or chapter</label>
+  <input id="topicInput" placeholder="Example: Chapter 1">
+  <button class="primary" onclick="addTopic()">+ Add topic</button>
+ </div>
+ <div class="card"><h2>🌱 My learning list</h2><div id="topicList"></div></div>
+</section>
+
+<section id="notes">
+ <div class="eyebrow">MY LITTLE NOTEBOOK 📖</div>
+ <h1>Save what you learn.</h1>
+ <div class="card">
+  <label>Note title</label>
+  <input id="noteTitle" placeholder="Give your note a title">
+  <label>Your notes</label>
+  <textarea id="noteBody" placeholder="Write your important points here..."></textarea>
+  <button class="primary" onclick="addNote()">Save note</button>
+ </div>
+ <div id="noteList"></div>
+</section>
+
+<section id="focus">
+ <div class="eyebrow">FOCUS CORNER 🐶</div>
+ <h1>One thing at a time.</h1>
+ <div class="card" style="text-align:center;padding:30px 20px">
+  <div class="puppy">🐶 🌼</div>
+  <p>YOUR FOCUS SESSION</p>
+  <div class="stat" style="font-size:55px" id="timer">25:00</div>
+  <p>Take a breath. You've got this!</p>
+  <div class="row">
+   <button class="primary" id="timerButton" onclick="toggleTimer()">Start</button>
+   <button class="secondary" onclick="resetTimer()">Reset</button>
+  </div>
+  <p class="small">25-minute focus session</p>
+ </div>
+</section>
+</main>
+<footer>Made for little steps and big dreams 🌱🐾</footer>
+
+<script>
+const get=k=>JSON.parse(localStorage.getItem("sm_"+k)||"[]");
+const put=(k,v)=>localStorage.setItem("sm_"+k,JSON.stringify(v));
+let tasks=get("tasks"),exams=get("exams"),topics=get("topics"),notes=get("notes");
+
+function page(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ render();
+}
+function addTask(){
+ let name=taskInput.value.trim();
+ if(!name)return alert("Please enter a task.");
+ tasks.push({name,subject:taskSubject.value,date:taskDate.value,done:false});
+ put("tasks",tasks);taskInput.value="";taskSubject.value="";render();
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;put("tasks",tasks);render()}
+function deleteTask(i){tasks.splice(i,1);put("tasks",tasks);render()}
+function addExam(){
+ if(!examName.value||!examDate.value)return alert("Enter exam name and date.");
+ exams.push({name:examName.value,date:examDate.value});
+ put("exams",exams);examName.value="";examDate.value="";render();
+}
+function deleteExam(i){exams.splice(i,1);put("exams",exams);render()}
+function addTopic(){
+ if(!subjectInput.value.trim()||!topicInput.value.trim())return alert("Enter subject and topic.");
+ topics.push({subject:subjectInput.value,topic:topicInput.value,done:false});
+ put("topics",topics);subjectInput.value="";topicInput.value="";render();
+}
+function toggleTopic(i){topics[i].done=!topics[i].done;put("topics",topics);render()}
+function deleteTopic(i){topics.splice(i,1);put("topics",topics);render()}
+function addNote(){
+ if(!noteTitle.value.trim()||!noteBody.value.trim())return alert("Enter note title and content.");
+ notes.unshift({title:noteTitle.value,body:noteBody.value});
+ put("notes",notes);noteTitle.value="";noteBody.value="";render();
+}
+function deleteNote(i){notes.splice(i,1);put("notes",notes);render()}
+function safe(s){let d=document.createElement("div");d.textContent=s;return d.innerHTML}
+
+function render(){
+ taskList.innerHTML=tasks.map((t,i)=>`<div class="item"><b>${safe(t.name)}</b><p>${safe(t.subject||"General")} · ${safe(t.date||"No date")}</p><div class="row"><button class="secondary" onclick="toggleTask(${i})">${t.done?"Undo":"✓ Complete"}</button><button class="secondary" onclick="deleteTask(${i})">Delete</button></div>${t.done?"<p>🐶 Good job! Task completed!</p>":""}</div>`).join("")||'<div class="empty">🐾 No tasks yet. Add your first task!</div>';
+
+ examList.innerHTML=exams.map((e,i)=>{let days=Math.ceil((new Date(e.date+"T00:00:00")-new Date(new Date().toDateString()))/86400000);return `<div class="card"><b>📚 ${safe(e.name)}</b><div class="stat">${days<0?"Date passed":days===0?"Today":days+" days left"}</div><p>${safe(e.date)}</p><button class="secondary" onclick="deleteExam(${i})">Delete</button></div>`}).join("")||'<div class="empty">🌼 No exams added yet.</div>';
+
+ topicList.innerHTML=topics.map((t,i)=>`<div class="item"><b>${safe(t.subject)}</b><p>${safe(t.topic)}</p><div class="row"><button class="secondary" onclick="toggleTopic(${i})">${t.done?"✓ Completed":"Mark complete"}</button><button class="secondary" onclick="deleteTopic(${i})">Delete</button></div></div>`).join("")||'<div class="empty">🌱 Add your first topic!</div>';
+
+ noteList.innerHTML=notes.map((n,i)=>`<div class="card"><b>📖 ${safe(n.title)}</b><p>${safe(n.body)}</p><button class="secondary" onclick="deleteNote(${i})">Delete</button></div>`).join("")||'<div class="empty">🐶 Your saved notes will appear here.</div>';
+
+ let done=tasks.filter(t=>t.done).length;
+ taskCount.textContent=tasks.length;doneCount.textContent=done;
+ topicCount.textContent=topics.filter(t=>t.done).length;
+ let percent=tasks.length?Math.round(done/tasks.length*100):0;
+ homeProgress.style.width=percent+"%";
+ progressText.textContent=percent+"% of your tasks completed. Keep growing!";
+}
+
+let seconds=1500,interval=null;
+function displayTimer(){timer.textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function toggleTimer(){
+ if(interval){clearInterval(interval);interval=null;timerButton.textContent="Resume";return}
+ timerButton.textContent="Pause";
+ interval=setInterval(()=>{
+  if(seconds>0){seconds--;displayTimer()}
+  else{clearInterval(interval);interval=null;timerButton.textContent="Start";alert("Great job! Your focus session is complete! 🐶")}
+ },1000);
+}
+function resetTimer(){clearInterval(interval);interval=null;seconds=1500;displayTimer();timerButton.textContent="Start"}
+render();displayTimer();
+</script>
+</body>
+</html>
